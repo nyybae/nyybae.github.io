@@ -3,145 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>nyybae</title>
+    <title>nyybae | Developer</title>
     <style>
-        :root {
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --text-color: #ffffff;
-        }
-
+        /* Базовые настройки */
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #000;
-            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #fff;
+            /* Новая стабильная черная аниме-гифка */
+            background: url('https://media1.tenor.com/m/8YpY9qC6X40AAAAC/dark-anime.gif') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            /* Черно-белая аниме гифка на фоне */
-            background-image: url('https://i.pinimg.com/originals/82/42/1d/82421d0d9396e98b0a9cbdf3cb6ccb12.gif'); 
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
         }
 
-        /* Затемнение фона, чтобы виджеты читались */
+        /* Легкое затемнение фона, чтобы стекло выделялось */
         .overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            z-index: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
         }
 
+        /* Контейнер: широкий на ПК, узкий на телефоне */
         .container {
-            position: relative;
+            width: 92%;
+            max-width: 900px; /* Растягивается на мониторах */
+            padding: 40px 0;
             z-index: 1;
-            max-width: 400px;
-            width: 90%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            padding: 30px 0;
         }
 
-        /* Стиль виджетов iOS Glassmorphism */
-        .widget {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 28px;
-            padding: 20px;
+        /* Настройки матового стекла */
+        .glass {
+            background: rgba(25, 25, 25, 0.25); /* Полупрозрачный темный */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12); /* Белый блик по краям */
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Тень для объема */
+        }
+
+        /* Шапка профиля */
+        .profile {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            text-decoration: none;
-            color: var(--text-color);
-            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s;
+            padding: 30px 40px;
+            margin-bottom: 24px;
+            gap: 25px;
         }
 
-        .widget:active {
-            transform: scale(0.92);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .widget.large {
-            grid-column: span 2;
-            flex-direction: row;
-            justify-content: flex-start;
-            gap: 20px;
-            padding: 24px;
-        }
-
-        .avatar {
-            width: 80px;
-            height: 80px;
+        .profile img {
+            width: 110px; 
+            height: 110px;
             border-radius: 50%;
-            border: 1px solid var(--glass-border);
             object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
             filter: grayscale(100%);
         }
 
-        .info {
-            text-align: left;
+        .profile-info h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
         }
 
-        .info h1 {
-            margin: 0;
-            font-size: 26px;
-            font-weight: 700;
+        .profile-info p {
+            margin: 8px 0 0;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Сетка ссылок: адаптируется под экран */
+        .links-grid {
+            display: grid;
+            /* На ПК будет 2-4 колонки, на телефоне 1-2 */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Кнопки */
+        .link-card {
+            padding: 30px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .link-card:active {
+            transform: scale(0.95);
+        }
+
+        .icon { 
+            font-size: 34px; 
+            filter: grayscale(100%); 
+        }
+
+        .link-title {
+            font-size: 17px;
+            font-weight: 600;
             letter-spacing: 0.5px;
         }
 
-        .info p {
-            margin: 4px 0 0;
-            font-size: 15px;
-            opacity: 0.6;
-            font-weight: 400;
+        .link-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
         }
 
-        .icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-            filter: grayscale(100%);
-        }
-
-        .widget-title {
-            font-size: 15px;
-            font-weight: 500;
-            letter-spacing: 0.2px;
-        }
-
-        .widget-desc {
-            font-size: 12px;
-            opacity: 0.5;
-            margin-top: 4px;
-        }
-
-        /* Анимация появления */
-        .fade-in {
-            animation: fadeIn 0.8s ease forwards;
-            opacity: 0;
-            transform: translateY(15px);
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
+        /* Адаптация чисто под телефоны */
+        @media (max-width: 600px) {
+            .profile { 
+                flex-direction: column; 
+                text-align: center; 
+                padding: 30px 20px;
+            }
+            .container {
+                padding: 20px 0;
             }
         }
     </style>
@@ -150,45 +141,40 @@
     <div class="overlay"></div>
     
     <div class="container">
-        <!-- Главный профиль -->
-        <div class="widget large fade-in">
-            <img src="https://i.pinimg.com/originals/82/42/1d/82421d0d9396e98b0a9cbdf3cb6ccb12.gif" alt="nyybae avatar" class="avatar">
-            <div class="info">
+        <!-- Блок профиля -->
+        <div class="glass profile">
+            <img src="https://media1.tenor.com/m/8YpY9qC6X40AAAAC/dark-anime.gif" alt="nyybae avatar">
+            <div class="profile-info">
                 <h1>nyybae</h1>
-                <p>C++ / Lua Developer</p>
+                <p>C++ / Lua Developer • Visual Studio GUI</p>
             </div>
         </div>
-
-        <!-- Кнопки-виджеты -->
-        <a href="#" class="widget fade-in delay-1">
-            <div class="icon">💬</div>
-            <div class="widget-title">Telegram</div>
-            <div class="widget-desc">мой тгк</div>
-        </a>
-
-        <a href="#" class="widget fade-in delay-2">
-            <div class="icon">⚙️</div>
-            <div class="widget-title">Projects</div>
-            <div class="widget-desc">overlay & GUI</div>
-        </a>
-
-        <a href="#" class="widget fade-in delay-3">
-            <div class="icon">⚔️</div>
-            <div class="widget-title">Roblox</div>
-            <div class="widget-desc">scripts & games</div>
-        </a>
-
-        <a href="https://github.com/nyybae" target="_blank" class="widget fade-in delay-4">
-            <div class="icon">💻</div>
-            <div class="widget-title">GitHub</div>
-            <div class="widget-desc">мои коды</div>
-        </a>
-
-        <!-- Нижний блок -->
-        <div class="widget large fade-in delay-4" style="justify-content: center;">
-            <p style="margin:0; font-size: 14px; opacity: 0.6; font-weight: 500;">
-                UI/UX Enthusiast • Visual Studio
-            </p>
+        
+        <!-- Сетка кнопок -->
+        <div class="links-grid">
+            <a href="#" class="glass link-card">
+                <span class="icon">💬</span>
+                <span class="link-title">Telegram</span>
+                <span class="link-desc">мой тгк</span>
+            </a>
+            
+            <a href="#" class="glass link-card">
+                <span class="icon">⚙️</span>
+                <span class="link-title">Projects</span>
+                <span class="link-desc">overlay & GUI</span>
+            </a>
+            
+            <a href="#" class="glass link-card">
+                <span class="icon">⚔️</span>
+                <span class="link-title">Roblox</span>
+                <span class="link-desc">scripts & games</span>
+            </a>
+            
+            <a href="https://github.com/nyybae" target="_blank" class="glass link-card">
+                <span class="icon">💻</span>
+                <span class="link-title">GitHub</span>
+                <span class="link-desc">мои коды</span>
+            </a>
         </div>
     </div>
 </body>
