@@ -12,8 +12,8 @@
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #fff;
-            /* Стабильная гифка + запасной градиент, чтобы стекло работало ВСЕГДА */
-            background: url('https://i.pinimg.com/originals/a0/0b/40/a00b4070a2569501a1db53d99e52626e.gif') no-repeat center center fixed,
+            /* Теперь сайт берет гифку прямо из твоей папки на GitHub */
+            background: url('bg.gif') no-repeat center center fixed,
                         linear-gradient(135deg, #1a1a1a 0%, #000000 50%, #1a1a1a 100%);
             background-size: cover;
             min-height: 100vh;
@@ -22,7 +22,6 @@
             align-items: center;
         }
 
-        /* Затемнение фона для контраста */
         .overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -37,17 +36,16 @@
             z-index: 1;
         }
 
-        /* НАСТОЯЩИЙ ЭФФЕКТ СТЕКЛА */
+        /* Эффект стекла */
         .glass {
-            background: rgba(30, 30, 30, 0.3); /* Очень прозрачный фон */
-            backdrop-filter: blur(12px); /* Размытие заднего фона */
+            background: rgba(30, 30, 30, 0.3);
+            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            /* Имитация толщины стекла (блики сверху и слева) */
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-top: 1px solid rgba(255, 255, 255, 0.3);
             border-left: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); /* Глубокая тень */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
         }
 
         .profile {
@@ -58,6 +56,7 @@
             gap: 25px;
         }
 
+        /* Аватарка тоже берет эту же гифку */
         .profile img {
             width: 110px; 
             height: 110px;
@@ -142,7 +141,7 @@
     <div class="container">
         <!-- Блок профиля -->
         <div class="glass profile">
-            <img src="https://i.pinimg.com/originals/a0/0b/40/a00b4070a2569501a1db53d99e52626e.gif" alt="nyybae avatar">
+            <img src="bg.gif" alt="nyybae avatar">
             <div class="profile-info">
                 <h1>nyybae</h1>
                 <p>C++ / Lua Developer • Visual Studio GUI</p>
