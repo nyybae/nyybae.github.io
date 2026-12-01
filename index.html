@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Запрещает Dark Reader и похожим расширениям ломать дизайн сайта -->
+    <meta name="darkreader-lock">
+    <meta name="color-scheme" content="dark">
+    
     <title>nyybae | Developer</title>
     <style>
         * { box-sizing: border-box; }
@@ -31,6 +36,7 @@
             z-index: -2;
         }
 
+        /* Легкое затемнение поверх видео, чтобы читался текст */
         .overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -45,7 +51,7 @@
             z-index: 1;
         }
 
-        /* Эффект стекла */
+        /* Эффект стекла (Glassmorphism) */
         .glass {
             background: rgba(30, 30, 30, 0.3);
             backdrop-filter: blur(12px);
@@ -144,7 +150,7 @@
     </style>
 </head>
 <body>
-    <!-- Вот этот блок отвечает за твое видео bg.mp4 -->
+    <!-- Фоновое видео (если ты переименовывал его в fon.mp4, измени bg.mp4 ниже на свое название) -->
     <video autoplay loop muted playsinline class="video-bg">
         <source src="bg.mp4" type="video/mp4">
     </video>
@@ -152,8 +158,8 @@
     <div class="overlay"></div>
     
     <div class="container">
+        <!-- Блок профиля -->
         <div class="glass profile">
-            <!-- Рабочая аватарка -->
             <img src="https://i.pinimg.com/736x/21/53/78/2153782064ef36c478622c1b48b67484.jpg" alt="nyybae avatar">
             <div class="profile-info">
                 <h1>nyybae</h1>
@@ -161,6 +167,7 @@
             </div>
         </div>
         
+        <!-- Сетка кнопок -->
         <div class="links-grid">
             <a href="#" class="glass link-card">
                 <span class="icon">💬</span>
