@@ -1,240 +1,195 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>nyybae | iOS Bio</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Шрифты (Inter для стиля Apple) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Иконки FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nyybae</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-color: #ffffff;
+        }
 
-    <!-- Настройка Tailwind для ч/б стиля -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        ios: {
-                            bg: '#000000',
-                            card: 'rgba(255, 255, 255, 0.05)',
-                            border: 'rgba(255, 255, 255, 0.1)',
-                            text: '#f5f5f7',
-                            muted: '#86868b'
-                        }
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(30px) scale(0.95)' },
-                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-                        }
-                    }
-                }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Черно-белая аниме гифка на фоне */
+            background-image: url('https://i.pinimg.com/originals/82/42/1d/82421d0d9396e98b0a9cbdf3cb6ccb12.gif'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Затемнение фона, чтобы виджеты читались */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 400px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 30px 0;
+        }
+
+        /* Стиль виджетов iOS Glassmorphism */
+        .widget {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s;
+        }
+
+        .widget:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .widget.large {
+            grid-column: span 2;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .info {
+            text-align: left;
+        }
+
+        .info h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .info p {
+            margin: 4px 0 0;
+            font-size: 15px;
+            opacity: 0.6;
+            font-weight: 400;
+        }
+
+        .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            filter: grayscale(100%);
+        }
+
+        .widget-title {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .widget-desc {
+            font-size: 12px;
+            opacity: 0.5;
+            margin-top: 4px;
+        }
+
+        /* Анимация появления */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
-    </script>
-
-    <style>
-        body {
-            background-color: #000;
-            /* Легкий градиент, чтобы стекло было видно на фоне */
-            background-image: radial-gradient(circle at 50% 0%, #1c1c1e 0%, #000000 70%);
-            background-attachment: fixed;
-            color: #f5f5f7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Эффект матового стекла (iOS Glassmorphism) */
-        .glass-widget {
-            background: rgba(30, 30, 30, 0.4);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 32px; /* iOS Squircle */
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease, background 0.3s ease;
-            overflow: hidden;
-        }
-
-        .glass-widget:hover {
-            transform: scale(1.02);
-            background: rgba(40, 40, 40, 0.5);
-        }
-
-        /* Кнопки в стиле iOS */
-        .ios-btn {
-            background: #ffffff;
-            color: #000000;
-            border-radius: 999px;
-            font-weight: 600;
-            transition: opacity 0.2s;
-        }
-        
-        .ios-btn:active {
-            opacity: 0.7;
-        }
-
-        .ios-btn-outline {
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 999px;
-            font-weight: 500;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #000;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 4px;
-        }
-        
-        /* Задержки анимации для виджетов */
-        .delay-100 { animation-delay: 0.1s; opacity: 0; }
-        .delay-200 { animation-delay: 0.2s; opacity: 0; }
-        .delay-300 { animation-delay: 0.3s; opacity: 0; }
-        .delay-400 { animation-delay: 0.4s; opacity: 0; }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 md:p-8 relative selection:bg-white selection:text-black">
-
-    <!-- Декоративные размытые пятна на фоне для работы стекла -->
-    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
-
-    <!-- Главный контейнер (Bento Grid) -->
-    <main class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-6 z-10">
-
-        <!-- Виджет 1: Хедер с Аниме Гифкой (Занимает все 3 колонки) -->
-        <div class="glass-widget md:col-span-3 h-64 md:h-80 relative flex flex-col justify-end p-8 animate-fade-in delay-100 group">
-            <!-- Чёрно-белая эстетичная аниме гифка на фоне -->
-            <img src="https://media.tenor.com/D_8wA-U-BToAAAAC/black-and-white-anime.gif" alt="Anime aesthetic" class="absolute inset-0 w-full h-full object-cover opacity-60 grayscale mix-blend-screen transition-transform duration-700 group-hover:scale-105 pointer-events-none">
-            
-            <!-- Градиент для читаемости текста -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
-            
-            <div class="relative z-10 flex items-end justify-between w-full">
-                <div>
-                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">nyybae</h1>
-                    <p class="text-ios-muted text-lg font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-code text-white"></i> Developer & Gamer
-                    </p>
-                </div>
-                <!-- Аватарка (круглая с размытием) -->
-                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-white/20 overflow-hidden backdrop-blur-md bg-white/5 shadow-2xl flex items-center justify-center">
-                    <i class="fa-brands fa-apple text-4xl text-white/80"></i>
-                </div>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="container">
+        <!-- Главный профиль -->
+        <div class="widget large fade-in">
+            <img src="https://i.pinimg.com/originals/82/42/1d/82421d0d9396e98b0a9cbdf3cb6ccb12.gif" alt="nyybae avatar" class="avatar">
+            <div class="info">
+                <h1>nyybae</h1>
+                <p>C++ / Lua Developer</p>
             </div>
         </div>
 
-        <!-- Виджет 2: Обо мне -->
-        <div class="glass-widget md:col-span-2 p-8 animate-fade-in delay-200 flex flex-col justify-between">
-            <div>
-                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-6">
-                    <i class="fa-solid fa-user text-white"></i>
-                </div>
-                <h2 class="text-2xl font-semibold mb-3">Обо мне</h2>
-                <p class="text-ios-muted leading-relaxed text-sm md:text-base">
-                    Я создаю стильные интерфейсы и пишу скрипты. Люблю минимализм, монохромную эстетику и качественный код. В свободное время погружаюсь в игры, слежу за трендами и развиваю свои навыки в разработке. 
-                </p>
-            </div>
-            
-            <!-- Теги -->
-            <div class="flex flex-wrap gap-2 mt-6">
-                <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium">UI/UX</span>
-                <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium">Scripts</span>
-                <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium">Gaming</span>
-            </div>
+        <!-- Кнопки-виджеты -->
+        <a href="#" class="widget fade-in delay-1">
+            <div class="icon">💬</div>
+            <div class="widget-title">Telegram</div>
+            <div class="widget-desc">мой тгк</div>
+        </a>
+
+        <a href="#" class="widget fade-in delay-2">
+            <div class="icon">⚙️</div>
+            <div class="widget-title">Projects</div>
+            <div class="widget-desc">overlay & GUI</div>
+        </a>
+
+        <a href="#" class="widget fade-in delay-3">
+            <div class="icon">⚔️</div>
+            <div class="widget-title">Roblox</div>
+            <div class="widget-desc">scripts & games</div>
+        </a>
+
+        <a href="https://github.com/nyybae" target="_blank" class="widget fade-in delay-4">
+            <div class="icon">💻</div>
+            <div class="widget-title">GitHub</div>
+            <div class="widget-desc">мои коды</div>
+        </a>
+
+        <!-- Нижний блок -->
+        <div class="widget large fade-in delay-4" style="justify-content: center;">
+            <p style="margin:0; font-size: 14px; opacity: 0.6; font-weight: 500;">
+                UI/UX Enthusiast • Visual Studio
+            </p>
         </div>
-
-        <!-- Виджет 3: Статус / Игры -->
-        <div class="glass-widget md:col-span-1 p-8 animate-fade-in delay-300 flex flex-col items-center justify-center text-center">
-            <div class="relative mb-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-700 to-black border border-white/20 flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-gamepad text-2xl text-white"></i>
-                </div>
-                <!-- Индикатор онлайна -->
-                <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-black rounded-full flex items-center justify-center">
-                    <div class="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                </div>
-            </div>
-            <h3 class="text-lg font-semibold mb-1">Status</h3>
-            <p class="text-ios-muted text-sm">Active & Coding</p>
-        </div>
-
-        <!-- Виджет 4: Контакты и Ссылки (Кнопки) -->
-        <div class="glass-widget md:col-span-3 p-6 md:p-8 animate-fade-in delay-400 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="text-center sm:text-left">
-                <h2 class="text-xl font-semibold mb-1">Связь со мной</h2>
-                <p class="text-ios-muted text-sm">Telegram канал и проекты</p>
-            </div>
-            
-            <div class="flex w-full sm:w-auto flex-col sm:flex-row gap-3">
-                <button onclick="copyLink()" class="ios-btn-outline px-6 py-3 flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">
-                    <i class="fa-solid fa-link"></i> Копировать линк
-                </button>
-                <a href="#" target="_blank" class="ios-btn px-8 py-3 flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-telegram text-lg"></i> Мой Telegram
-                </a>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Уведомление в стиле iOS (Dynamic Island style) -->
-    <div id="ios-toast" class="fixed top-10 left-1/2 -translate-x-1/2 bg-black border border-white/20 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transform -translate-y-20 opacity-0 transition-all duration-500 z-50 backdrop-blur-xl">
-        <i class="fa-solid fa-check text-sm"></i>
-        <span class="text-sm font-medium">Ссылка скопирована</span>
     </div>
-
-    <!-- Скрипт для копирования ссылки -->
-    <script>
-        function copyLink() {
-            const tempInput = document.createElement('input');
-            tempInput.value = window.location.href;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            
-            try {
-                document.execCommand('copy');
-                showToast();
-            } catch (err) {
-                console.error('Ошибка копирования');
-            }
-            
-            document.body.removeChild(tempInput);
-        }
-
-        function showToast() {
-            const toast = document.getElementById('ios-toast');
-            toast.style.transform = 'translate(-50%, 0)';
-            toast.style.opacity = '1';
-            
-            setTimeout(() => {
-                toast.style.transform = 'translate(-50%, -20px)';
-                toast.style.opacity = '0';
-            }, 3000);
-        }
-    </script>
 </body>
 </html>
-```
