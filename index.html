@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
     <meta name="darkreader-lock">
     <meta name="color-scheme" content="dark">
     
     <title>nyybae | Developer</title>
-    
     <link rel="icon" href="avatar2.webp" type="image/webp">
     
     <style>
@@ -27,10 +25,8 @@
 
         .video-bg {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            object-fit: cover;
-            z-index: -2;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            object-fit: cover; z-index: -2;
             filter: contrast(1.1) brightness(0.9);
         }
 
@@ -41,16 +37,16 @@
             z-index: -1;
         }
 
-        .container {
+        /* Анимация переключения страниц */
+        .page-container {
             width: 92%; max-width: 900px;
             padding: 40px 0; z-index: 1;
-            animation: slideUpFade 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
         .glass {
             background: rgba(20, 20, 20, 0.4);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-top: 1px solid rgba(255, 255, 255, 0.2);
             border-left: 1px solid rgba(255, 255, 255, 0.2);
@@ -59,141 +55,50 @@
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
+        /* --- ГЛАВНАЯ СТРАНИЦА --- */
         .profile {
-            display: flex; align-items: center;
-            padding: 35px 45px; margin-bottom: 20px;
+            display: flex; align-items: center; padding: 35px 45px; margin-bottom: 30px;
             gap: 30px; position: relative; overflow: hidden;
         }
 
         .profile::before {
-            content: ''; position: absolute;
-            top: 0; left: -100%; width: 50%; height: 100%;
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-            transform: skewX(-25deg);
-            animation: shine 6s infinite;
+            transform: skewX(-25deg); animation: shine 6s infinite;
         }
 
         .profile img {
-            width: 120px; height: 120px;
-            border-radius: 50%; object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.4);
-            filter: grayscale(100%);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
-            animation: float 4s ease-in-out infinite;
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.4); filter: grayscale(100%);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15); animation: float 4s ease-in-out infinite;
         }
 
-        .profile-info {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+        .profile-info { display: flex; flex-direction: column; justify-content: center; }
+        .name-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 5px; }
 
-        .name-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 5px;
-        }
-
-        .profile-info h1 {
-            font-size: 34px; letter-spacing: 1.5px;
-            font-weight: 800; 
+        .profile-info h1, .header h1 {
+            font-size: 34px; letter-spacing: 1.5px; font-weight: 800; 
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientText 4s ease infinite;
+            background-size: 200% 200%; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: gradientText 4s ease infinite;
         }
 
         .status-badge {
-            display: flex; align-items: center; gap: 8px;
-            background: rgba(0, 255, 127, 0.1);
-            border: 1px solid rgba(0, 255, 127, 0.3);
-            padding: 4px 12px; border-radius: 20px;
-            color: #00ff7f; font-size: 12px; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 255, 127, 0.1); border: 1px solid rgba(0, 255, 127, 0.3);
+            padding: 4px 12px; border-radius: 20px; color: #00ff7f; font-size: 12px; font-weight: 700;
             letter-spacing: 1px; text-transform: uppercase;
         }
 
         .status-dot {
-            width: 8px; height: 8px;
-            background-color: #00ff7f; border-radius: 50%;
+            width: 8px; height: 8px; background-color: #00ff7f; border-radius: 50%;
             animation: pulse 2s infinite;
         }
 
-        .typewriter-text {
-            font-size: 15px; color: rgba(255, 255, 255, 0.6);
-            font-weight: 500; letter-spacing: 0.5px; min-height: 22px; 
-        }
-        
-        .typewriter-text::after {
-            content: '_'; animation: blink 1s infinite; color: #fff;
-        }
+        .typewriter-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); font-weight: 500; letter-spacing: 0.5px; min-height: 22px; }
+        .typewriter-text::after { content: '_'; animation: blink 1s infinite; color: #fff; }
 
-        /* --- КАСТОМНЫЙ ПЛЕЕР --- */
-        .custom-player {
-            margin-bottom: 30px;
-            padding: 15px 25px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            border-radius: 20px;
-        }
-
-        .track-cover {
-            width: 50px; height: 50px;
-            border-radius: 10px;
-            object-fit: cover;
-        }
-
-        .track-info {
-            display: flex; flex-direction: column; flex-grow: 1;
-        }
-
-        .track-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
-        .track-artist { font-size: 13px; color: rgba(255,255,255,0.5); }
-
-        .player-controls {
-            display: flex; align-items: center; gap: 15px;
-        }
-
-        /* Ползунок громкости */
-        .volume-slider {
-            -webkit-appearance: none;
-            width: 80px; height: 4px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 2px; outline: none;
-        }
-
-        .volume-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 14px; height: 14px;
-            border-radius: 50%; background: #fff;
-            cursor: pointer; transition: 0.2s;
-        }
-        
-        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
-
-        /* Кнопка Плей/Пауза */
-        .play-btn {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white; border-radius: 50%;
-            width: 40px; height: 40px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: 0.3s;
-            font-size: 14px; 
-            padding-left: 3px; /* Выравнивание треугольника */
-        }
-
-        .play-btn:hover {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.05);
-        }
-
-        .links-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
-        }
-
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
         .link-card {
             padding: 35px 20px; text-align: center; text-decoration: none; color: #fff;
             display: flex; flex-direction: column; align-items: center; gap: 15px;
@@ -205,43 +110,96 @@
         .link-card:nth-child(2) { animation-delay: 0.2s; }
         .link-card:nth-child(3) { animation-delay: 0.3s; }
 
-        .link-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            background: rgba(40, 40, 40, 0.5);
-            border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255,255,255,0.15);
-        }
-
-        .link-card:active { transform: scale(0.96); }
-
+        .link-card:hover { transform: translateY(-8px) scale(1.02); background: rgba(40, 40, 40, 0.5); border-color: rgba(255, 255, 255, 0.4); box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255,255,255,0.15); }
         .icon { font-size: 38px; filter: grayscale(100%); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
         .link-card:hover .icon { transform: scale(1.15) rotate(-5deg); }
-
         .link-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .link-desc {
-            font-size: 13px; color: rgba(255, 255, 255, 0.4);
-            font-weight: 500; transition: color 0.3s ease, font-weight 0.3s ease;
-        }
+        .link-desc { font-size: 13px; color: rgba(255, 255, 255, 0.4); font-weight: 500; transition: 0.3s ease; }
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+        /* --- СТРАНИЦА ПРОЕКТОВ --- */
+        .back-btn {
+            display: inline-flex; align-items: center; padding: 12px 24px; text-decoration: none;
+            color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px; border-radius: 16px;
         }
+        .back-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); transform: translateX(-5px); }
+        
+        .project-card { padding: 40px; }
+        .header { text-align: center; margin-bottom: 25px; }
+        .preview-img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; transition: 0.3s ease; }
+        .preview-img:hover { transform: scale(1.02); }
+        
+        .description { color: rgba(255,255,255,0.85); line-height: 1.6; font-size: 15px; }
+        .description h3 { color: #fff; margin: 20px 0 10px; font-size: 18px; }
+        .feature-list { list-style: none; }
+        .feature-list li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .feature-list li::before { content: '⚡'; position: absolute; left: 0; top: 9px; font-size: 14px; }
+        
+        .download-btn {
+            display: block; text-align: center; padding: 16px; margin-top: 35px;
+            text-decoration: none; color: #fff; font-size: 16px; font-weight: 700;
+            letter-spacing: 1px; background: rgba(255, 255, 255, 0.05); border-radius: 16px;
+        }
+        .download-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+
+        /* --- ПЛЕЕР СПРАВА НА ЭКРАНЕ --- */
+        .fixed-player {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 320px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            /* Плеер выплывает справа */
+            animation: slideLeft 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .track-cover { width: 100px; height: 100px; border-radius: 15px; object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .track-info { text-align: center; width: 100%; }
+        .track-title { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+        .track-artist { font-size: 13px; color: rgba(255,255,255,0.5); }
+        
+        .player-controls { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-top: 5px; }
+        .volume-slider { -webkit-appearance: none; width: 100px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; outline: none; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; transition: 0.2s; }
+        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        
+        .play-btn {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;
+            border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: 0.3s; font-size: 16px; padding-left: 3px;
+        }
+        .play-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+
+        /* Ключевые кадры анимаций */
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); } }
         @keyframes blink { 50% { opacity: 0; } }
         @keyframes slideUpFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideLeft { from { opacity: 0; transform: translate(40px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
         @keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 
+        /* Адаптация под телефоны */
+        @media (max-width: 1000px) {
+            .fixed-player { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 900px; margin: 0 auto 30px auto; flex-direction: row; animation: slideUpFade 1s forwards; }
+            .track-cover { width: 60px; height: 60px; }
+            .track-info { text-align: left; }
+            .player-controls { justify-content: flex-end; width: auto; }
+            .page-container { width: 92%; }
+        }
         @media (max-width: 600px) {
             .profile { flex-direction: column; text-align: center; padding: 35px 20px; }
             .name-wrapper { flex-direction: column; gap: 5px; }
-            .custom-player { flex-direction: column; text-align: center; gap: 15px; }
-            .player-controls { flex-direction: column; }
-            .container { padding: 20px 0; }
-            .profile img { width: 100px; height: 100px; }
+            .fixed-player { flex-direction: column; text-align: center; }
+            .track-info { text-align: center; }
+            .player-controls { justify-content: center; }
         }
     </style>
 </head>
@@ -252,41 +210,37 @@
     
     <div class="overlay"></div>
     
-    <div class="container">
-        
+    <!-- ЗАКРЕПЛЕННЫЙ СПРАВА ПЛЕЕР (всегда виден) -->
+    <div class="glass fixed-player">
+        <img src="cover.jpg" alt="Cover" class="track-cover">
+        <div class="track-info">
+            <span class="track-title">КАК ДЕЛИШКИ</span>
+            <span class="track-artist">GONE.Fludd [Guitar by ANTON BENDER]</span>
+        </div>
+        <div class="player-controls">
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
+            <button class="play-btn" id="play-btn">▶</button>
+        </div>
+        <audio id="bg-audio" loop>
+            <source src="track.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- КОНТЕЙНЕР ГЛАВНОЙ СТРАНИЦЫ -->
+    <div id="home-page" class="page-container">
         <div class="glass profile">
             <img src="ghoul.jpg" alt="nyybae avatar">
             <div class="profile-info">
                 <div class="name-wrapper">
                     <h1>nyybae</h1>
                     <div class="status-badge">
-                        <div class="status-dot"></div>
-                        Online
+                        <div class="status-dot"></div> Online
                     </div>
                 </div>
                 <p class="typewriter-text" id="dev-text"></p>
             </div>
         </div>
 
-        <div class="glass custom-player">
-            <!-- Локальная обложка трека -->
-            <img src="cover.jpg" alt="Cover" class="track-cover">
-            
-            <div class="track-info">
-                <span class="track-title">КАК ДЕЛИШКИ</span>
-                <span class="track-artist">GONE.Fludd [Guitar by ANTON BENDER]</span>
-            </div>
-            
-            <div class="player-controls">
-                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
-                <button class="play-btn" id="play-btn">▶</button>
-            </div>
-            
-            <audio id="bg-audio" loop>
-                <source src="track.mp3" type="audio/mpeg">
-            </audio>
-        </div>
-        
         <div class="links-grid">
             <a href="https://t.me/fn3475" target="_blank" class="glass link-card">
                 <span class="icon">💬</span>
@@ -294,7 +248,8 @@
                 <span class="link-desc">связь</span>
             </a>
             
-            <a href="projects.html" class="glass link-card">
+            <!-- Эта кнопка теперь мгновенно переключает экран через скрипт -->
+            <a href="#" class="glass link-card" onclick="switchPage('projects-page')">
                 <span class="icon">⚙️</span>
                 <span class="link-title">Projects</span>
                 <span class="link-desc">Anti-AFK скрипт</span>
@@ -308,8 +263,52 @@
         </div>
     </div>
 
+    <!-- КОНТЕЙНЕР СТРАНИЦЫ ПРОЕКТОВ (изначально скрыт) -->
+    <div id="projects-page" class="page-container" style="display: none;">
+        <a href="#" class="glass back-btn" onclick="switchPage('home-page')">← Назад</a>
+        
+        <div class="glass project-card">
+            <div class="header">
+                <h1>SPIRITWALKER</h1>
+                <div class="status-badge">● Undetected / Без бана</div>
+            </div>
+            
+            <img src="spirit.jpg" alt="Spiritwalker GUI" class="preview-img">
+            
+            <div class="description">
+                <p>Полностью автоматизированный Anti-AFK скрипт для Fortnite. Имитирует действия реального игрока, позволяет фармить опыт без риска блокировки аккаунта. Написан с фокусом на Humanized-движения.</p>
+                
+                <h3>Функционал:</h3>
+                <ul class="feature-list">
+                    <li><b>Полная автоматизация:</b> Авто-поиск матча, полет с автобуса, выход при ливе тимы.</li>
+                    <li><b>Имитация человека:</b> Умный бег (WASD), прыжки, подкаты и рандомные удары киркой.</li>
+                    <li><b>Humanizer:</b> Плавная дуга камеры для обхода античитов.</li>
+                    <li><b>Интеграция:</b> Работает в свернутом режиме, настраиваемые бинды и циклы.</li>
+                </ul>
+            </div>
+            
+            <a href="#" class="glass download-btn">⬇ Скачать скрипт</a>
+        </div>
+    </div>
+
     <script>
-        // --- Скрипт кастомного плеера ---
+        // --- Скрипт плавного переключения страниц без перезагрузки ---
+        function switchPage(pageId) {
+            // Скрываем обе страницы
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('projects-page').style.display = 'none';
+            
+            // Показываем нужную
+            const activePage = document.getElementById(pageId);
+            activePage.style.display = 'block';
+            
+            // Перезапускаем анимацию появления
+            activePage.style.animation = 'none';
+            activePage.offsetHeight; /* Trigger reflow */
+            activePage.style.animation = 'slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards';
+        }
+
+        // --- Скрипт плеера ---
         const audio = document.getElementById("bg-audio");
         const playBtn = document.getElementById("play-btn");
         const volumeSlider = document.getElementById("volume-slider");
@@ -338,11 +337,9 @@
             navigator.clipboard.writeText("nyybae1").then(() => {
                 let descElement = element.querySelector('.link-desc');
                 let originalText = "@nyybae1";
-                
                 descElement.innerText = "Скопировано!";
                 descElement.style.color = "#00ff7f"; 
                 descElement.style.fontWeight = "bold";
-                
                 setTimeout(() => {
                     descElement.innerText = originalText;
                     descElement.style.color = "";
@@ -355,7 +352,6 @@
         const devText = "C++ / Lua Developer • Visual Studio GUI";
         const textElement = document.getElementById("dev-text");
         let textIndex = 0;
-
         function typeWriter() {
             if (textIndex < devText.length) {
                 textElement.innerHTML += devText.charAt(textIndex);
@@ -363,7 +359,6 @@
                 setTimeout(typeWriter, Math.random() * 50 + 30); 
             }
         }
-        
         setTimeout(typeWriter, 600);
     </script>
 </body>
