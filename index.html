@@ -85,7 +85,7 @@
         .typewriter-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); font-weight: 500; min-height: 22px; }
         .typewriter-text::after { content: '_'; animation: blink 1s infinite; color: #fff; }
 
-        /* --- УНИВЕРСАЛЬНЫЙ ПЛЕЕР (ПО УМОЛЧАНИЮ ПО ЦЕНТРУ) --- */
+        /* --- УНИВЕРСАЛЬНЫЙ ПЛЕЕР (ПО УМОЛЧАНИЮ ПО ЦЕНТРУ НА ГЛАВНОЙ) --- */
         .custom-player {
             margin-bottom: 30px; padding: 15px 25px; display: flex;
             align-items: center; gap: 20px; border-radius: 20px; width: 100%;
@@ -105,14 +105,19 @@
         }
         .play-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
 
-        /* --- ПЛЕЕР В РЕЖИМЕ "ВИДЖЕТ СПРАВА" (ВКЛЮЧАЕТСЯ НА PROJECTS) --- */
-        .custom-player.fixed-right {
-            position: fixed; right: 40px; top: 50%; transform: translateY(-50%);
-            width: 320px; flex-direction: column; margin: 0; z-index: 1000;
+        /* --- ПЛЕЕР В РЕЖИМЕ "ШТОРКА СВЕРХУ" (ВКЛЮЧАЕТСЯ НА PROJECTS) --- */
+        .custom-player.fixed-top {
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+            width: auto; min-width: 400px; flex-direction: row; margin: 0; z-index: 1000;
+            padding: 12px 25px;
+            /* Закругления только снизу, верх прилипает к краю экрана */
+            border-radius: 0 0 24px 24px; 
+            border-top: none; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
         }
-        .custom-player.fixed-right .track-cover { width: 100px; height: 100px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
-        .custom-player.fixed-right .track-info { text-align: center; }
-        .custom-player.fixed-right .player-controls { justify-content: center; width: 100%; margin-top: 5px; }
+        .custom-player.fixed-top .track-cover { width: 45px; height: 45px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .custom-player.fixed-top .track-info { text-align: left; margin-right: 15px; }
+        .custom-player.fixed-top .player-controls { justify-content: flex-end; width: auto; margin-top: 0; }
 
         /* --- ГЛАВНАЯ СТРАНИЦА: КНОПКИ --- */
         .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
@@ -129,6 +134,7 @@
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
         /* --- СТРАНИЦА ПРОЕКТОВ --- */
+        #projects-page { padding-top: 50px; } /* Отступ, чтобы шторка плеера не перекрывала кнопку Назад */
         .back-btn { display: inline-flex; align-items: center; padding: 12px 24px; text-decoration: none; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px; border-radius: 16px; cursor: pointer;}
         .back-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); transform: translateX(-5px); }
         .project-card { padding: 40px; }
@@ -146,26 +152,23 @@
         /* АНИМАЦИИ */
         .fade-in { animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; opacity: 0; }
         @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideLeft { from { opacity: 0; transform: translate(40px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+        /* Анимация выезда шторки сверху вниз */
+        @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -100%); } to { opacity: 1; transform: translate(-50%, 0); } }
+        
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); } }
         @keyframes blink { 50% { opacity: 0; } }
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
         @keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 
-        /* Мобилка */
-        @media (max-width: 1000px) {
-            .custom-player.fixed-right { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-bottom: 30px; flex-direction: row; }
-            .custom-player.fixed-right .track-cover { width: 50px; height: 50px; }
-            .custom-player.fixed-right .track-info { text-align: left; }
-            .custom-player.fixed-right .player-controls { justify-content: flex-end; width: auto; }
-        }
+        /* Адаптация под телефоны */
         @media (max-width: 600px) {
             .profile { flex-direction: column; text-align: center; padding: 35px 20px; }
             .name-wrapper { flex-direction: column; gap: 5px; }
-            .custom-player, .custom-player.fixed-right { flex-direction: column; text-align: center; gap: 15px; }
-            .track-info, .custom-player.fixed-right .track-info { text-align: center; }
-            .player-controls, .custom-player.fixed-right .player-controls { justify-content: center; }
+            .custom-player, .custom-player.fixed-top { flex-direction: column; text-align: center; gap: 15px; width: 100%; min-width: unset; padding: 15px;}
+            .track-info, .custom-player.fixed-top .track-info { text-align: center; margin-right: 0;}
+            .player-controls, .custom-player.fixed-top .player-controls { justify-content: center; }
+            .custom-player.fixed-top { border-radius: 0 0 20px 20px; }
         }
     </style>
 </head>
@@ -205,7 +208,7 @@
             </audio>
         </div>
         
-        <!-- 3. КНОПКИ (Обрати внимание на href="javascript:void(0);") -->
+        <!-- 3. КНОПКИ -->
         <div id="home-links" class="links-grid fade-in" style="animation-delay: 0.2s;">
             <a href="https://t.me/fn3475" target="_blank" class="glass link-card">
                 <span class="icon">💬</span>
@@ -262,19 +265,21 @@
                 homeProfile.style.display = 'none';
                 homeLinks.style.display = 'none';
                 projectsPage.style.display = 'block';
-                // Отправляем плеер вправо
-                playerWidget.classList.add('fixed-right');
                 
-                // Перезапускаем анимации
+                // Превращаем плеер в верхнюю шторку
+                playerWidget.classList.add('fixed-top');
+                
+                // Перезапускаем анимации (шторка выезжает сверху вниз)
                 restartAnimation(projectsPage, 'slideUpFade');
-                restartAnimation(playerWidget, 'slideLeft');
+                restartAnimation(playerWidget, 'slideDown');
             } else {
                 // Возвращаем главную, прячем проекты
                 homeProfile.style.display = 'flex';
                 homeLinks.style.display = 'grid';
                 projectsPage.style.display = 'none';
+                
                 // Возвращаем плеер в центр
-                playerWidget.classList.remove('fixed-right');
+                playerWidget.classList.remove('fixed-top');
 
                 // Перезапускаем анимации
                 restartAnimation(homeProfile, 'slideUpFade');
@@ -283,7 +288,6 @@
             }
         }
 
-        // Вспомогательная функция для плавных анимаций
         function restartAnimation(element, animationName) {
             element.style.animation = 'none';
             element.offsetHeight; // Сброс
