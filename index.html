@@ -88,7 +88,6 @@
             justify-content: center;
         }
 
-        /* --- БЛОК СТАТУСА --- */
         .name-wrapper {
             display: flex;
             align-items: center;
@@ -107,72 +106,97 @@
         }
 
         .status-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: flex; align-items: center; gap: 8px;
             background: rgba(0, 255, 127, 0.1);
             border: 1px solid rgba(0, 255, 127, 0.3);
-            padding: 4px 12px;
-            border-radius: 20px;
-            color: #00ff7f;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            padding: 4px 12px; border-radius: 20px;
+            color: #00ff7f; font-size: 12px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
         }
 
         .status-dot {
             width: 8px; height: 8px;
-            background-color: #00ff7f;
-            border-radius: 50%;
+            background-color: #00ff7f; border-radius: 50%;
             animation: pulse 2s infinite;
         }
 
-        /* --- ЭФФЕКТ ПЕЧАТИ --- */
         .typewriter-text {
             font-size: 15px; color: rgba(255, 255, 255, 0.6);
-            font-weight: 500; letter-spacing: 0.5px;
-            min-height: 22px; /* чтобы блок не прыгал при печати */
+            font-weight: 500; letter-spacing: 0.5px; min-height: 22px; 
         }
         
         .typewriter-text::after {
-            content: '_';
-            animation: blink 1s infinite;
-            color: #fff;
+            content: '_'; animation: blink 1s infinite; color: #fff;
         }
 
-        /* --- ПЛЕЕР --- */
-        .player-container {
+        /* --- КАСТОМНЫЙ ПЛЕЕР --- */
+        .custom-player {
             margin-bottom: 30px;
             padding: 15px 25px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            gap: 20px;
+            border-radius: 20px;
+        }
+
+        .track-cover {
+            width: 50px; height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .track-info {
+            display: flex; flex-direction: column; flex-grow: 1;
+        }
+
+        .track-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+        .track-artist { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+        .player-controls {
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        /* Ползунок громкости */
+        .volume-slider {
+            -webkit-appearance: none;
+            width: 80px; height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px; outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%; background: #fff;
+            cursor: pointer; transition: 0.2s;
         }
         
-        .player-container iframe {
-            border-radius: 12px;
-            filter: grayscale(50%); /* делает плеер более подходящим под темный стиль */
-            transition: filter 0.3s ease;
+        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        /* Кнопка Плей/Пауза */
+        .play-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; border-radius: 50%;
+            width: 40px; height: 40px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s;
+            font-size: 14px; padding-left: 2px;
         }
-        
-        .player-container iframe:hover {
-            filter: grayscale(0%);
+
+        .play-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
         }
 
         .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
         }
 
         .link-card {
-            padding: 35px 20px; text-align: center;
-            text-decoration: none; color: #fff;
-            display: flex; flex-direction: column;
-            align-items: center; gap: 15px;
-            position: relative; overflow: hidden;
-            opacity: 0; cursor: pointer;
+            padding: 35px 20px; text-align: center; text-decoration: none; color: #fff;
+            display: flex; flex-direction: column; align-items: center; gap: 15px;
+            position: relative; overflow: hidden; opacity: 0; cursor: pointer;
             animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
@@ -189,10 +213,7 @@
 
         .link-card:active { transform: scale(0.96); }
 
-        .icon { 
-            font-size: 38px; filter: grayscale(100%); 
-            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        }
+        .icon { font-size: 38px; filter: grayscale(100%); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
         .link-card:hover .icon { transform: scale(1.15) rotate(-5deg); }
 
         .link-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
@@ -202,34 +223,22 @@
         }
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
-        /* Ключевые кадры анимаций */
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); }
             70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); }
             100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
         }
         @keyframes blink { 50% { opacity: 0; } }
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-            100% { transform: translateY(0px); }
-        }
-        @keyframes gradientText {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes shine {
-            0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; }
-        }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        @keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 
         @media (max-width: 600px) {
             .profile { flex-direction: column; text-align: center; padding: 35px 20px; }
             .name-wrapper { flex-direction: column; gap: 5px; }
+            .custom-player { flex-direction: column; text-align: center; gap: 15px; }
+            .player-controls { flex-direction: column; }
             .container { padding: 20px 0; }
             .profile img { width: 100px; height: 100px; }
         }
@@ -244,12 +253,9 @@
     
     <div class="container">
         
-        <!-- Блок профиля -->
         <div class="glass profile">
             <img src="ghoul.jpg" alt="nyybae avatar">
-            
             <div class="profile-info">
-                <!-- Имя и анимированный статус -->
                 <div class="name-wrapper">
                     <h1>nyybae</h1>
                     <div class="status-badge">
@@ -257,15 +263,31 @@
                         Online
                     </div>
                 </div>
-                
-                <!-- Место для печатающегося текста -->
                 <p class="typewriter-text" id="dev-text"></p>
             </div>
         </div>
 
-        <!-- Стеклянный мини-плеер Яндекс Музыки -->
-        <div class="glass player-container">
-            <iframe frameborder="0" style="border:none;width:100%;height:80px;" width="100%" height="80" src="https://music.yandex.ru/iframe/#track/66668868/10888695"></iframe>
+        <!-- Твой собственный стеклянный плеер -->
+        <div class="glass custom-player">
+            <!-- Обложка трека (взял официальную с Яндекса) -->
+            <img src="https://avatars.yandex.net/get-music-content/114728/626574a4.a.5539556-1/50x50" alt="Cover" class="track-cover">
+            
+            <div class="track-info">
+                <span class="track-title">КАК ДЕЛИШКИ</span>
+                <span class="track-artist">GONE.Fludd [Guitar by ANTON BENDER]</span>
+            </div>
+            
+            <div class="player-controls">
+                <!-- Ползунок громкости -->
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
+                <!-- Кнопка Плей -->
+                <button class="play-btn" id="play-btn">▶</button>
+            </div>
+            
+            <!-- Скрытый аудио-тег, который проигрывает твой файл -->
+            <audio id="bg-audio" loop>
+                <source src="track.mp3" type="audio/mpeg">
+            </audio>
         </div>
         
         <div class="links-grid">
@@ -290,7 +312,31 @@
     </div>
 
     <script>
-        // Скрипт копирования дискорда
+        // --- Скрипт кастомного плеера ---
+        const audio = document.getElementById("bg-audio");
+        const playBtn = document.getElementById("play-btn");
+        const volumeSlider = document.getElementById("volume-slider");
+
+        // Устанавливаем тихую громкость по умолчанию (15%)
+        audio.volume = 0.15; 
+
+        playBtn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = "⏸";
+                playBtn.style.paddingLeft = "0"; // выравниваем иконку паузы по центру
+            } else {
+                audio.pause();
+                playBtn.innerHTML = "▶";
+                playBtn.style.paddingLeft = "2px"; // возвращаем смещение для треугольника
+            }
+        });
+
+        volumeSlider.addEventListener("input", (e) => {
+            audio.volume = e.target.value;
+        });
+
+        // --- Скрипт дискорда ---
         function copyDiscord(event, element) {
             event.preventDefault(); 
             navigator.clipboard.writeText("nyybae1").then(() => {
@@ -309,7 +355,7 @@
             });
         }
 
-        // Скрипт эффекта печати текста
+        // --- Эффект печати ---
         const devText = "C++ / Lua Developer • Visual Studio GUI";
         const textElement = document.getElementById("dev-text");
         let textIndex = 0;
@@ -318,12 +364,10 @@
             if (textIndex < devText.length) {
                 textElement.innerHTML += devText.charAt(textIndex);
                 textIndex++;
-                // Рандомная скорость от 30 до 80 мс для эффекта живой печати
                 setTimeout(typeWriter, Math.random() * 50 + 30); 
             }
         }
         
-        // Запуск печати через 0.6 секунды после загрузки страницы
         setTimeout(typeWriter, 600);
     </script>
 </body>
