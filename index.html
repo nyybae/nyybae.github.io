@@ -181,7 +181,8 @@
             width: 40px; height: 40px; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             transition: 0.3s;
-            font-size: 14px; padding-left: 2px;
+            font-size: 14px; 
+            padding-left: 3px; /* Выравнивание треугольника */
         }
 
         .play-btn:hover {
@@ -267,10 +268,9 @@
             </div>
         </div>
 
-        <!-- Твой собственный стеклянный плеер -->
         <div class="glass custom-player">
-            <!-- Обложка трека (взял официальную с Яндекса) -->
-            <img src="https://avatars.yandex.net/get-music-content/114728/626574a4.a.5539556-1/50x50" alt="Cover" class="track-cover">
+            <!-- Локальная обложка трека -->
+            <img src="cover.jpg" alt="Cover" class="track-cover">
             
             <div class="track-info">
                 <span class="track-title">КАК ДЕЛИШКИ</span>
@@ -278,13 +278,10 @@
             </div>
             
             <div class="player-controls">
-                <!-- Ползунок громкости -->
                 <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
-                <!-- Кнопка Плей -->
                 <button class="play-btn" id="play-btn">▶</button>
             </div>
             
-            <!-- Скрытый аудио-тег, который проигрывает твой файл -->
             <audio id="bg-audio" loop>
                 <source src="track.mp3" type="audio/mpeg">
             </audio>
@@ -317,18 +314,17 @@
         const playBtn = document.getElementById("play-btn");
         const volumeSlider = document.getElementById("volume-slider");
 
-        // Устанавливаем тихую громкость по умолчанию (15%)
         audio.volume = 0.15; 
 
         playBtn.addEventListener("click", () => {
             if (audio.paused) {
                 audio.play();
                 playBtn.innerHTML = "⏸";
-                playBtn.style.paddingLeft = "0"; // выравниваем иконку паузы по центру
+                playBtn.style.paddingLeft = "0px"; 
             } else {
                 audio.pause();
                 playBtn.innerHTML = "▶";
-                playBtn.style.paddingLeft = "2px"; // возвращаем смещение для треугольника
+                playBtn.style.paddingLeft = "3px"; 
             }
         });
 
