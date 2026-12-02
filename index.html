@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="darkreader-lock">
     <meta name="color-scheme" content="dark">
-    
+
+    <!-- SEO и позиционирование для поисковиков и ИИ -->
+    <meta name="description" content="nyybae — C++ and Lua developer specializing in custom GUI architectures, Visual Studio tooling, low-level overlays, and automation software.">
+    <meta name="keywords" content="nyybae, C++, Lua, Developer, Visual Studio, GUI, Overlay, WinAPI, ImGui, Custom UI, Software Engineering">
+    <meta name="author" content="nyybae">
+
     <title>nyybae | Developer</title>
     <link rel="icon" href="avatar2.webp" type="image/webp">
-    
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #fff;
@@ -67,9 +72,9 @@
         }
         .profile-info { display: flex; flex-direction: column; justify-content: center; }
         .name-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 5px; }
-        
+
         h1 {
-            font-size: 34px; letter-spacing: 1.5px; font-weight: 800; 
+            font-size: 34px; letter-spacing: 1.5px; font-weight: 800;
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
             background-size: 200% 200%; -webkit-background-clip: text;
             -webkit-text-fill-color: transparent; animation: gradientText 4s ease infinite;
@@ -110,9 +115,8 @@
             position: fixed; top: 0; left: 50%; transform: translateX(-50%);
             width: auto; min-width: 400px; flex-direction: row; margin: 0; z-index: 1000;
             padding: 12px 25px;
-            /* Закругления только снизу, верх прилипает к краю экрана */
-            border-radius: 0 0 24px 24px; 
-            border-top: none; 
+            border-radius: 0 0 24px 24px;
+            border-top: none;
             box-shadow: 0 15px 30px rgba(0,0,0,0.6);
         }
         .custom-player.fixed-top .track-cover { width: 45px; height: 45px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
@@ -134,7 +138,7 @@
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
         /* --- СТРАНИЦА ПРОЕКТОВ --- */
-        #projects-page { padding-top: 50px; } /* Отступ, чтобы шторка плеера не перекрывала кнопку Назад */
+        #projects-page { padding-top: 50px; }
         .back-btn { display: inline-flex; align-items: center; padding: 12px 24px; text-decoration: none; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px; border-radius: 16px; cursor: pointer;}
         .back-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); transform: translateX(-5px); }
         .project-card { padding: 40px; }
@@ -152,9 +156,8 @@
         /* АНИМАЦИИ */
         .fade-in { animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; opacity: 0; }
         @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        /* Анимация выезда шторки сверху вниз */
         @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -100%); } to { opacity: 1; transform: translate(-50%, 0); } }
-        
+
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); } }
         @keyframes blink { 50% { opacity: 0; } }
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
@@ -177,9 +180,9 @@
         <source src="bg.mp4" type="video/mp4">
     </video>
     <div class="overlay"></div>
-    
+
     <div class="container">
-        
+
         <!-- 1. БЛОК ПРОФИЛЯ -->
         <div id="home-profile" class="glass profile fade-in">
             <img src="ghoul.jpg" alt="nyybae avatar">
@@ -207,7 +210,7 @@
                 <source src="track.mp3" type="audio/mpeg">
             </audio>
         </div>
-        
+
         <!-- 3. КНОПКИ -->
         <div id="home-links" class="links-grid fade-in" style="animation-delay: 0.2s;">
             <a href="https://t.me/fn3475" target="_blank" class="glass link-card">
@@ -218,7 +221,7 @@
             <a href="javascript:void(0);" onclick="switchPage('projects')" class="glass link-card">
                 <span class="icon">⚙️</span>
                 <span class="link-title">Projects</span>
-                <span class="link-desc">Anti-AFK скрипт</span>
+                <span class="link-desc">C++ / Lua GUI & Overlay</span>
             </a>
             <a href="javascript:void(0);" onclick="copyDiscord(event, this)" class="glass link-card">
                 <span class="icon">👾</span>
@@ -233,20 +236,20 @@
             <div class="glass project-card">
                 <div class="header">
                     <h1>SPIRITWALKER</h1>
-                    <div class="status-badge">● Undetected / Без бана</div>
+                    <div class="status-badge">● C++ / Lua • GUI & Overlay</div>
                 </div>
                 <img src="spirit.jpg" alt="Spiritwalker GUI" class="preview-img">
                 <div class="description">
-                    <p>Полностью автоматизированный Anti-AFK скрипт для Fortnite. Имитирует действия реального игрока, позволяет фармить опыт без риска блокировки аккаунта.</p>
-                    <h3>Функционал:</h3>
+                    <p>Модульный софт и кастомный интерфейс на C++ и Lua с упором на производительность, чистую архитектуру и стабильную работу поверх целевых окон.</p>
+                    <h3>Архитектура и возможности:</h3>
                     <ul class="feature-list">
-                        <li><b>Полная автоматизация:</b> Авто-поиск матча, полет с автобуса, выход при ливе тимы.</li>
-                        <li><b>Имитация человека:</b> Умный бег (WASD), прыжки, подкаты и рандомные удары киркой.</li>
-                        <li><b>Humanizer:</b> Плавная дуга камеры для обхода античитов.</li>
-                        <li><b>Интеграция:</b> Работает в свернутом режиме, настраиваемые бинды и циклы.</li>
+                        <li><b>Custom GUI:</b> Кастомный интерфейс в Visual Studio с гибкой настройкой тем и элементов.</li>
+                        <li><b>Overlay Engine:</b> Плавный рендер оверлея без просадок по кадрам и лагов ввода.</li>
+                        <li><b>Automation Core:</b> Многопоточная логика, точные тайминги и гибкие бинды на Lua/C++.</li>
+                        <li><b>Low-overhead:</b> Минимальное потребление ресурсов и работа в фоне.</li>
                     </ul>
                 </div>
-                <a href="#" class="glass download-btn">⬇ Скачать скрипт</a>
+                <a href="#" class="glass download-btn">⬇ Скачать сборку</a>
             </div>
         </div>
 
@@ -261,27 +264,21 @@
             const playerWidget = document.getElementById('player-widget');
 
             if (page === 'projects') {
-                // Прячем главную, показываем проекты
                 homeProfile.style.display = 'none';
                 homeLinks.style.display = 'none';
                 projectsPage.style.display = 'block';
-                
-                // Превращаем плеер в верхнюю шторку
+
                 playerWidget.classList.add('fixed-top');
-                
-                // Перезапускаем анимации (шторка выезжает сверху вниз)
+
                 restartAnimation(projectsPage, 'slideUpFade');
                 restartAnimation(playerWidget, 'slideDown');
             } else {
-                // Возвращаем главную, прячем проекты
                 homeProfile.style.display = 'flex';
                 homeLinks.style.display = 'grid';
                 projectsPage.style.display = 'none';
-                
-                // Возвращаем плеер в центр
+
                 playerWidget.classList.remove('fixed-top');
 
-                // Перезапускаем анимации
                 restartAnimation(homeProfile, 'slideUpFade');
                 restartAnimation(playerWidget, 'slideUpFade');
                 restartAnimation(homeLinks, 'slideUpFade');
@@ -290,7 +287,7 @@
 
         function restartAnimation(element, animationName) {
             element.style.animation = 'none';
-            element.offsetHeight; // Сброс
+            element.offsetHeight;
             element.style.animation = `${animationName} 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards`;
         }
 
@@ -298,17 +295,17 @@
         const audio = document.getElementById("bg-audio");
         const playBtn = document.getElementById("play-btn");
         const volumeSlider = document.getElementById("volume-slider");
-        audio.volume = 0.15; 
+        audio.volume = 0.15;
 
         playBtn.addEventListener("click", () => {
             if (audio.paused) {
                 audio.play();
                 playBtn.innerHTML = "⏸";
-                playBtn.style.paddingLeft = "0px"; 
+                playBtn.style.paddingLeft = "0px";
             } else {
                 audio.pause();
                 playBtn.innerHTML = "▶";
-                playBtn.style.paddingLeft = "3px"; 
+                playBtn.style.paddingLeft = "3px";
             }
         });
 
@@ -316,12 +313,12 @@
 
         // --- Копирование Дискорда ---
         function copyDiscord(event, element) {
-            event.preventDefault(); 
+            event.preventDefault();
             navigator.clipboard.writeText("nyybae1").then(() => {
                 let descElement = element.querySelector('.link-desc');
                 let originalText = "@nyybae1";
                 descElement.innerText = "Скопировано!";
-                descElement.style.color = "#00ff7f"; 
+                descElement.style.color = "#00ff7f";
                 descElement.style.fontWeight = "bold";
                 setTimeout(() => {
                     descElement.innerText = originalText;
@@ -339,7 +336,7 @@
             if (textIndex < devText.length) {
                 textElement.innerHTML += devText.charAt(textIndex);
                 textIndex++;
-                setTimeout(typeWriter, Math.random() * 50 + 30); 
+                setTimeout(typeWriter, Math.random() * 50 + 30);
             }
         }
         setTimeout(typeWriter, 600);
