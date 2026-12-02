@@ -4,17 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Запрещает Dark Reader и похожим расширениям ломать дизайн сайта -->
+    <!-- Защита от искажений Dark Reader -->
     <meta name="darkreader-lock">
     <meta name="color-scheme" content="dark">
     
     <title>nyybae | Developer</title>
     <style>
-        * { box-sizing: border-box; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
         
         body {
-            margin: 0;
-            padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #fff;
             min-height: 100vh;
@@ -25,7 +27,7 @@
             background-color: #000;
         }
 
-        /* Настройки фонового видео */
+        /* Фоновое видео */
         .video-bg {
             position: fixed;
             top: 0;
@@ -34,13 +36,14 @@
             height: 100vh;
             object-fit: cover;
             z-index: -2;
+            filter: contrast(1.1) brightness(0.9);
         }
 
-        /* Легкое затемнение поверх видео, чтобы читался текст */
+        /* Кинематографичная виньетка (затемнение по краям) */
         .overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.4);
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
             z-index: -1;
         }
 
@@ -49,47 +52,74 @@
             max-width: 900px;
             padding: 40px 0;
             z-index: 1;
+            /* Анимация появления всего контейнера */
+            animation: slideUpFade 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
-        /* Эффект стекла (Glassmorphism) */
+        /* Улучшенный эффект стекла (Glassmorphism) */
         .glass {
-            background: rgba(30, 30, 30, 0.3);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
-            border-left: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         .profile {
             display: flex;
             align-items: center;
-            padding: 30px 40px;
-            margin-bottom: 24px;
-            gap: 25px;
+            padding: 35px 45px;
+            margin-bottom: 30px;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Легкий блик на карточке профиля */
+        .profile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-25deg);
+            animation: shine 6s infinite;
         }
 
         .profile img {
-            width: 110px; 
-            height: 110px;
+            width: 120px; 
+            height: 120px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.4);
             filter: grayscale(100%);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            /* Эффект парящей аватарки */
+            animation: float 4s ease-in-out infinite;
         }
 
         .profile-info h1 {
-            margin: 0;
-            font-size: 28px;
-            letter-spacing: 1px;
+            font-size: 34px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            /* Анимированный градиент на тексте */
+            background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 4s ease infinite;
         }
 
         .profile-info p {
-            margin: 8px 0 0;
             font-size: 15px;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            letter-spacing: 0.5px;
         }
 
         .links-grid {
@@ -99,51 +129,112 @@
         }
 
         .link-card {
-            padding: 30px 20px;
+            padding: 35px 20px;
             text-align: center;
             text-decoration: none;
             color: #fff;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            transition: all 0.3s ease;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            /* Карточки появляются по очереди */
+            opacity: 0;
+            animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
+        /* Задержка появления кнопок */
+        .link-card:nth-child(1) { animation-delay: 0.1s; }
+        .link-card:nth-child(2) { animation-delay: 0.2s; }
+        .link-card:nth-child(3) { animation-delay: 0.3s; }
+        .link-card:nth-child(4) { animation-delay: 0.4s; }
+
         .link-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255,255,255,0.05);
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(40, 40, 40, 0.5);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255,255,255,0.15);
         }
 
         .link-card:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
 
         .icon { 
-            font-size: 34px; 
+            font-size: 38px; 
             filter: grayscale(100%); 
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .link-card:hover .icon {
+            transform: scale(1.15) rotate(-5deg);
         }
 
         .link-title {
-            font-size: 17px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .link-desc {
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .link-card:hover .link-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* === КЛЮЧЕВЫЕ КАДРЫ АНИМАЦИЙ === */
+        
+        /* Появление снизу-вверх с прозрачностью */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Левитация */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Перелив градиента на тексте */
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Блик, пролетающий по карточке профиля */
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
         }
 
         @media (max-width: 600px) {
-            .profile {flex-direction: column; 
+            .profile { 
+                flex-direction: column; 
                 text-align: center; 
-                padding: 30px 20px;
+                padding: 35px 20px;
             }
             .container {
                 padding: 20px 0;
+            }
+            .profile img {
+                width: 100px; height: 100px;
             }
         }
     </style>
