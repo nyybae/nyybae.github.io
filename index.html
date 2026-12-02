@@ -10,7 +10,7 @@
     
     <title>nyybae | Developer</title>
     
-    <!-- Твоя новая иконка на вкладке браузера -->
+    <!-- Иконка на вкладке браузера (остается старая с красным глазом) -->
     <link rel="icon" href="807bb252ab0c2c0ec07842a708ed0c6e.jpg" type="image/jpeg">
     
     <style>
@@ -43,7 +43,7 @@
             filter: contrast(1.1) brightness(0.9);
         }
 
-        /* Кинематографичная виньетка */
+        /* Кинематографичная виньетка (затемнение по краям) */
         .overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -56,10 +56,11 @@
             max-width: 900px;
             padding: 40px 0;
             z-index: 1;
+            /* Анимация появления всего контейнера */
             animation: slideUpFade 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
-        /* Улучшенный эффект стекла */
+        /* Улучшенный эффект стекла (Glassmorphism) */
         .glass {
             background: rgba(20, 20, 20, 0.4);
             backdrop-filter: blur(16px);
@@ -82,6 +83,7 @@
             overflow: hidden;
         }
 
+        /* Легкий блик на карточке профиля */
         .profile::before {
             content: '';
             position: absolute;
@@ -92,14 +94,16 @@
             animation: shine 6s infinite;
         }
 
+        /* Круглая аватарка на сайте */
         .profile img {
             width: 120px; 
             height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
+            border-radius: 50%; /* Эта строчка делает картинку круглой */
+            object-fit: cover; /* Эта строчка обрезает её ровно по центру, не сплющивая */
             border: 2px solid rgba(255, 255, 255, 0.4);
             filter: grayscale(100%);
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            /* Эффект парящей аватарки */
             animation: float 4s ease-in-out infinite;
         }
 
@@ -108,6 +112,7 @@
             letter-spacing: 1.5px;
             font-weight: 800;
             margin-bottom: 5px;
+            /* Анимированный градиент на тексте */
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
             background-size: 200% 200%;
             -webkit-background-clip: text;
@@ -139,11 +144,13 @@
             gap: 15px;
             position: relative;
             overflow: hidden;
+            /* Карточки появляются по очереди */
             opacity: 0;
             cursor: pointer;
             animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
+        /* Задержка появления кнопок */
         .link-card:nth-child(1) { animation-delay: 0.1s; }
         .link-card:nth-child(2) { animation-delay: 0.2s; }
         .link-card:nth-child(3) { animation-delay: 0.3s; }
@@ -187,23 +194,35 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
+        /* === КЛЮЧЕВЫЕ КАДРЫ АНИМАЦИЙ === */
+        
+        /* Появление снизу-вверх с прозрачностью */
         @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
+        /* Левитация */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
             100% { transform: translateY(0px); }
         }
 
+        /* Перелив градиента на тексте */
         @keyframes gradientText {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
+        /* Блик, пролетающий по карточке профиля */
         @keyframes shine {
             0% { left: -100%; }
             20% { left: 200%; }
@@ -233,9 +252,10 @@
     <div class="overlay"></div>
     
     <div class="container">
-        <!-- Блок профиля с твоей новой картинкой -->
+        <!-- Блок профиля -->
         <div class="glass profile">
-            <img src="807bb252ab0c2c0ec07842a708ed0c6e.jpg" alt="nyybae avatar">
+            <!-- ТВОЯ НОВАЯ АВАТАРКА НА САЙТЕ -->
+            <img src="avatar2.jpg" alt="nyybae avatar">
             <div class="profile-info">
                 <h1>nyybae</h1>
                 <p>C++ / Lua Developer • Visual Studio GUI</p>
@@ -256,7 +276,7 @@
                 <span class="link-desc">Anti-AFK скрипт</span>
             </a>
             
-            <!-- Обновленный Discord с новым ником -->
+            <!-- Кнопка Discord со встроенным скриптом копирования -->
             <a href="#" class="glass link-card" onclick="copyDiscord(event, this)">
                 <span class="icon">👾</span>
                 <span class="link-title">Discord</span>
@@ -265,12 +285,11 @@
         </div>
     </div>
 
-    <!-- Скрипт для копирования нового ника -->
+    <!-- Скрипт для копирования текста -->
     <script>
         function copyDiscord(event, element) {
             event.preventDefault(); 
             
-            // Копируем nyybae1 в буфер обмена
             navigator.clipboard.writeText("nyybae1").then(() => {
                 let descElement = element.querySelector('.link-desc');
                 let originalText = "@nyybae1";
