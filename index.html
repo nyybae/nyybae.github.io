@@ -9,6 +9,10 @@
     <meta name="color-scheme" content="dark">
     
     <title>nyybae | Developer</title>
+    
+    <!-- Твоя новая иконка на вкладке браузера -->
+    <link rel="icon" href="807bb252ab0c2c0ec07842a708ed0c6e.jpg" type="image/jpeg">
+    
     <style>
         * { 
             box-sizing: border-box; 
@@ -229,9 +233,9 @@
     <div class="overlay"></div>
     
     <div class="container">
-        <!-- Блок профиля -->
+        <!-- Блок профиля с твоей новой картинкой -->
         <div class="glass profile">
-            <img src="https://i.pinimg.com/736x/21/53/78/2153782064ef36c478622c1b48b67484.jpg" alt="nyybae avatar">
+            <img src="807bb252ab0c2c0ec07842a708ed0c6e.jpg" alt="nyybae avatar">
             <div class="profile-info">
                 <h1>nyybae</h1>
                 <p>C++ / Lua Developer • Visual Studio GUI</p>
@@ -252,31 +256,29 @@
                 <span class="link-desc">Anti-AFK скрипт</span>
             </a>
             
-            <!-- Кнопка Discord со встроенным скриптом копирования -->
+            <!-- Обновленный Discord с новым ником -->
             <a href="#" class="glass link-card" onclick="copyDiscord(event, this)">
                 <span class="icon">👾</span>
                 <span class="link-title">Discord</span>
-                <span class="link-desc">@nyybae</span>
+                <span class="link-desc">@nyybae1</span>
             </a>
         </div>
     </div>
 
-    <!-- Скрипт для копирования текста -->
+    <!-- Скрипт для копирования нового ника -->
     <script>
         function copyDiscord(event, element) {
-            event.preventDefault(); // Отменяем переход по ссылке (чтобы страница не дергалась)
+            event.preventDefault(); 
             
-            // Копируем ник в буфер обмена
-            navigator.clipboard.writeText("nyybae").then(() => {
+            // Копируем nyybae1 в буфер обмена
+            navigator.clipboard.writeText("nyybae1").then(() => {
                 let descElement = element.querySelector('.link-desc');
-                let originalText = "@nyybae";
+                let originalText = "@nyybae1";
                 
-                // Визуальный эффект успешного копирования
                 descElement.innerText = "Скопировано!";
-                descElement.style.color = "#00ff7f"; // Неоновый зеленый
+                descElement.style.color = "#00ff7f"; 
                 descElement.style.fontWeight = "bold";
                 
-                // Возвращаем старый текст через 2 секунды
                 setTimeout(() => {
                     descElement.innerText = originalText;
                     descElement.style.color = "";
