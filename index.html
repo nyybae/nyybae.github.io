@@ -177,7 +177,7 @@
     
     <div class="container">
         
-        <!-- 1. БЛОК ПРОФИЛЯ (Виден на главной) -->
+        <!-- 1. БЛОК ПРОФИЛЯ -->
         <div id="home-profile" class="glass profile fade-in">
             <img src="ghoul.jpg" alt="nyybae avatar">
             <div class="profile-info">
@@ -189,7 +189,7 @@
             </div>
         </div>
 
-        <!-- 2. НАШ ПЛЕЕР (На главной он тут, а на Projects скрипт отрывает его вправо) -->
+        <!-- 2. НАШ ПЛЕЕР -->
         <div id="player-widget" class="glass custom-player fade-in" style="animation-delay: 0.1s;">
             <img src="cover.jpg" alt="Cover" class="track-cover">
             <div class="track-info">
@@ -200,34 +200,33 @@
                 <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
                 <button class="play-btn" id="play-btn">▶</button>
             </div>
-            <!-- Скрытый звук -->
             <audio id="bg-audio" loop>
                 <source src="track.mp3" type="audio/mpeg">
             </audio>
         </div>
         
-        <!-- 3. КНОПКИ (Видны на главной) -->
+        <!-- 3. КНОПКИ (Обрати внимание на href="javascript:void(0);") -->
         <div id="home-links" class="links-grid fade-in" style="animation-delay: 0.2s;">
             <a href="https://t.me/fn3475" target="_blank" class="glass link-card">
                 <span class="icon">💬</span>
                 <span class="link-title">телеграм</span>
                 <span class="link-desc">связь</span>
             </a>
-            <a onclick="switchPage('projects')" class="glass link-card">
+            <a href="javascript:void(0);" onclick="switchPage('projects')" class="glass link-card">
                 <span class="icon">⚙️</span>
                 <span class="link-title">Projects</span>
                 <span class="link-desc">Anti-AFK скрипт</span>
             </a>
-            <a onclick="copyDiscord(event, this)" class="glass link-card">
+            <a href="javascript:void(0);" onclick="copyDiscord(event, this)" class="glass link-card">
                 <span class="icon">👾</span>
                 <span class="link-title">Discord</span>
                 <span class="link-desc">@nyybae1</span>
             </a>
         </div>
 
-        <!-- 4. СТРАНИЦА ПРОЕКТОВ (Скрыта по умолчанию) -->
+        <!-- 4. СТРАНИЦА ПРОЕКТОВ -->
         <div id="projects-page" class="fade-in" style="display: none;">
-            <a onclick="switchPage('home')" class="glass back-btn">← Назад</a>
+            <a href="javascript:void(0);" onclick="switchPage('home')" class="glass back-btn">← Назад</a>
             <div class="glass project-card">
                 <div class="header">
                     <h1>SPIRITWALKER</h1>
@@ -263,7 +262,7 @@
                 homeProfile.style.display = 'none';
                 homeLinks.style.display = 'none';
                 projectsPage.style.display = 'block';
-                // Отправляем плеер вправо (добавляя ему CSS-класс)
+                // Отправляем плеер вправо
                 playerWidget.classList.add('fixed-right');
                 
                 // Перезапускаем анимации
@@ -274,7 +273,7 @@
                 homeProfile.style.display = 'flex';
                 homeLinks.style.display = 'grid';
                 projectsPage.style.display = 'none';
-                // Возвращаем плеер в центр (убирая CSS-класс)
+                // Возвращаем плеер в центр
                 playerWidget.classList.remove('fixed-right');
 
                 // Перезапускаем анимации
