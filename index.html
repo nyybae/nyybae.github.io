@@ -9,7 +9,6 @@
     
     <title>nyybae | Developer</title>
     
-    <!-- Парень под дождем на вкладке браузера -->
     <link rel="icon" href="avatar2.webp" type="image/webp">
     
     <style>
@@ -62,7 +61,7 @@
 
         .profile {
             display: flex; align-items: center;
-            padding: 35px 45px; margin-bottom: 30px;
+            padding: 35px 45px; margin-bottom: 20px;
             gap: 30px; position: relative; overflow: hidden;
         }
 
@@ -83,9 +82,23 @@
             animation: float 4s ease-in-out infinite;
         }
 
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- БЛОК СТАТУСА --- */
+        .name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
         .profile-info h1 {
             font-size: 34px; letter-spacing: 1.5px;
-            font-weight: 800; margin-bottom: 5px;
+            font-weight: 800; 
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
             background-size: 200% 200%;
             -webkit-background-clip: text;
@@ -93,9 +106,58 @@
             animation: gradientText 4s ease infinite;
         }
 
-        .profile-info p {
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: #00ff7f;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            background-color: #00ff7f;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* --- ЭФФЕКТ ПЕЧАТИ --- */
+        .typewriter-text {
             font-size: 15px; color: rgba(255, 255, 255, 0.6);
             font-weight: 500; letter-spacing: 0.5px;
+            min-height: 22px; /* чтобы блок не прыгал при печати */
+        }
+        
+        .typewriter-text::after {
+            content: '_';
+            animation: blink 1s infinite;
+            color: #fff;
+        }
+
+        /* --- ПЛЕЕР --- */
+        .player-container {
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .player-container iframe {
+            border-radius: 12px;
+            filter: grayscale(50%); /* делает плеер более подходящим под темный стиль */
+            transition: filter 0.3s ease;
+        }
+        
+        .player-container iframe:hover {
+            filter: grayscale(0%);
         }
 
         .links-grid {
@@ -140,6 +202,13 @@
         }
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
+        /* Ключевые кадры анимаций */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 255, 127, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+        }
+        @keyframes blink { 50% { opacity: 0; } }
         @keyframes slideUpFade {
             from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
@@ -160,6 +229,7 @@
 
         @media (max-width: 600px) {
             .profile { flex-direction: column; text-align: center; padding: 35px 20px; }
+            .name-wrapper { flex-direction: column; gap: 5px; }
             .container { padding: 20px 0; }
             .profile img { width: 100px; height: 100px; }
         }
@@ -173,13 +243,29 @@
     <div class="overlay"></div>
     
     <div class="container">
-        <!-- Блок профиля. Гуль возвращается сюда (файл ghoul.jpg на GitHub) -->
+        
+        <!-- Блок профиля -->
         <div class="glass profile">
             <img src="ghoul.jpg" alt="nyybae avatar">
+            
             <div class="profile-info">
-                <h1>nyybae</h1>
-                <p>C++ / Lua Developer • Visual Studio GUI</p>
+                <!-- Имя и анимированный статус -->
+                <div class="name-wrapper">
+                    <h1>nyybae</h1>
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        Online
+                    </div>
+                </div>
+                
+                <!-- Место для печатающегося текста -->
+                <p class="typewriter-text" id="dev-text"></p>
             </div>
+        </div>
+
+        <!-- Стеклянный мини-плеер Яндекс Музыки -->
+        <div class="glass player-container">
+            <iframe frameborder="0" style="border:none;width:100%;height:80px;" width="100%" height="80" src="https://music.yandex.ru/iframe/#track/66668868/10888695"></iframe>
         </div>
         
         <div class="links-grid">
@@ -204,6 +290,7 @@
     </div>
 
     <script>
+        // Скрипт копирования дискорда
         function copyDiscord(event, element) {
             event.preventDefault(); 
             navigator.clipboard.writeText("nyybae1").then(() => {
@@ -221,6 +308,23 @@
                 }, 2000);
             });
         }
+
+        // Скрипт эффекта печати текста
+        const devText = "C++ / Lua Developer • Visual Studio GUI";
+        const textElement = document.getElementById("dev-text");
+        let textIndex = 0;
+
+        function typeWriter() {
+            if (textIndex < devText.length) {
+                textElement.innerHTML += devText.charAt(textIndex);
+                textIndex++;
+                // Рандомная скорость от 30 до 80 мс для эффекта живой печати
+                setTimeout(typeWriter, Math.random() * 50 + 30); 
+            }
+        }
+        
+        // Запуск печати через 0.6 секунды после загрузки страницы
+        setTimeout(typeWriter, 600);
     </script>
 </body>
 </html>
