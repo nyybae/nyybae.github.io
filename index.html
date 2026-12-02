@@ -39,7 +39,7 @@
             filter: contrast(1.1) brightness(0.9);
         }
 
-        /* Кинематографичная виньетка (затемнение по краям) */
+        /* Кинематографичная виньетка */
         .overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -52,11 +52,10 @@
             max-width: 900px;
             padding: 40px 0;
             z-index: 1;
-            /* Анимация появления всего контейнера */
             animation: slideUpFade 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
-        /* Улучшенный эффект стекла (Glassmorphism) */
+        /* Улучшенный эффект стекла */
         .glass {
             background: rgba(20, 20, 20, 0.4);
             backdrop-filter: blur(16px);
@@ -79,7 +78,6 @@
             overflow: hidden;
         }
 
-        /* Легкий блик на карточке профиля */
         .profile::before {
             content: '';
             position: absolute;
@@ -98,7 +96,6 @@
             border: 2px solid rgba(255, 255, 255, 0.4);
             filter: grayscale(100%);
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
-            /* Эффект парящей аватарки */
             animation: float 4s ease-in-out infinite;
         }
 
@@ -107,7 +104,6 @@
             letter-spacing: 1.5px;
             font-weight: 800;
             margin-bottom: 5px;
-            /* Анимированный градиент на тексте */
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
             background-size: 200% 200%;
             -webkit-background-clip: text;
@@ -139,12 +135,11 @@
             gap: 15px;
             position: relative;
             overflow: hidden;
-            /* Карточки появляются по очереди */
             opacity: 0;
+            cursor: pointer;
             animation: slideUpFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
-        /* Задержка появления кнопок */
         .link-card:nth-child(1) { animation-delay: 0.1s; }
         .link-card:nth-child(2) { animation-delay: 0.2s; }
         .link-card:nth-child(3) { animation-delay: 0.3s; }
@@ -181,42 +176,30 @@
             font-size: 13px;
             color: rgba(255, 255, 255, 0.4);
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, font-weight 0.3s ease;
         }
 
         .link-card:hover .link-desc {
             color: rgba(255, 255, 255, 0.8);
         }
 
-        /* === КЛЮЧЕВЫЕ КАДРЫ АНИМАЦИЙ === */
-        
-        /* Появление снизу-вверх с прозрачностью */
         @keyframes slideUpFade {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Левитация */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
             100% { transform: translateY(0px); }
         }
 
-        /* Перелив градиента на тексте */
         @keyframes gradientText {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Блик, пролетающий по карточке профиля */
         @keyframes shine {
             0% { left: -100%; }
             20% { left: 200%; }
@@ -266,15 +249,41 @@
             <a href="#" class="glass link-card">
                 <span class="icon">⚙️</span>
                 <span class="link-title">Projects</span>
-                <span class="link-desc">overlay & GUI</span>
+                <span class="link-desc">Anti-AFK скрипт</span>
             </a>
             
-            <a href="#" class="glass link-card">
+            <!-- Кнопка Discord со встроенным скриптом копирования -->
+            <a href="#" class="glass link-card" onclick="copyDiscord(event, this)">
                 <span class="icon">👾</span>
                 <span class="link-title">Discord</span>
-                <span class="link-desc">@nyybae1</span>
+                <span class="link-desc">@nyybae</span>
             </a>
         </div>
     </div>
+
+    <!-- Скрипт для копирования текста -->
+    <script>
+        function copyDiscord(event, element) {
+            event.preventDefault(); // Отменяем переход по ссылке (чтобы страница не дергалась)
+            
+            // Копируем ник в буфер обмена
+            navigator.clipboard.writeText("nyybae").then(() => {
+                let descElement = element.querySelector('.link-desc');
+                let originalText = "@nyybae";
+                
+                // Визуальный эффект успешного копирования
+                descElement.innerText = "Скопировано!";
+                descElement.style.color = "#00ff7f"; // Неоновый зеленый
+                descElement.style.fontWeight = "bold";
+                
+                // Возвращаем старый текст через 2 секунды
+                setTimeout(() => {
+                    descElement.innerText = originalText;
+                    descElement.style.color = "";
+                    descElement.style.fontWeight = "";
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
