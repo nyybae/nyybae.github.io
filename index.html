@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="darkreader-lock">
     <meta name="color-scheme" content="dark">
 
@@ -11,41 +11,55 @@
     <meta name="keywords" content="nyybae, C++, Lua, Developer, Visual Studio, GUI, Overlay, WinAPI, ImGui, Custom UI, Software Engineering">
     <meta name="author" content="nyybae">
 
+    <!-- Верификация для Google Search Console -->
+    <meta name="google-site-verification" content="googlea68c8766e3b3227d">
+
     <title>nyybae | Developer</title>
+
+    <!-- Иконки сайта для вкладок и поиска -->
     <link rel="icon" href="avatar2.webp" type="image/webp">
+    <link rel="shortcut icon" href="avatar2.webp" type="image/webp">
 
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #fff;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow-x: hidden;
+            padding: calc(16px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
             background-color: #000;
         }
 
         .video-bg {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
             object-fit: cover; z-index: -2; filter: contrast(1.1) brightness(0.9);
+            pointer-events: none;
         }
 
         .overlay {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
             z-index: -1;
+            pointer-events: none;
         }
 
         .container {
-            width: 92%; max-width: 900px;
-            padding: 40px 0; z-index: 1;
+            width: 100%; max-width: 900px;
+            padding: 20px 0; z-index: 1;
         }
 
         .glass {
-            background: rgba(20, 20, 20, 0.4);
+            background: rgba(20, 20, 20, 0.45);
             backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-top: 1px solid rgba(255, 255, 255, 0.2);
@@ -53,6 +67,7 @@
             border-radius: 28px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            touch-action: manipulation;
         }
 
         /* --- ГЛАВНАЯ СТРАНИЦА: ПРОФИЛЬ --- */
@@ -64,30 +79,32 @@
             content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
             transform: skewX(-25deg); animation: shine 6s infinite;
+            pointer-events: none;
         }
         .profile img {
-            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
             border: 2px solid rgba(255, 255, 255, 0.4); filter: grayscale(100%);
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.15); animation: float 4s ease-in-out infinite;
         }
-        .profile-info { display: flex; flex-direction: column; justify-content: center; }
-        .name-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 5px; }
+        .profile-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+        .name-wrapper { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 5px; }
 
         h1 {
             font-size: 34px; letter-spacing: 1.5px; font-weight: 800;
             background: linear-gradient(270deg, #ffffff, #7a7a7a, #ffffff);
             background-size: 200% 200%; -webkit-background-clip: text;
             -webkit-text-fill-color: transparent; animation: gradientText 4s ease infinite;
+            overflow-wrap: anywhere;
         }
 
         .status-badge {
-            display: inline-flex; align-items: center; gap: 8px;
+            display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
             background: rgba(0, 255, 127, 0.1); border: 1px solid rgba(0, 255, 127, 0.3);
             padding: 4px 12px; border-radius: 20px; color: #00ff7f; font-size: 12px; font-weight: 700;
             text-transform: uppercase;
         }
         .status-dot { width: 8px; height: 8px; background-color: #00ff7f; border-radius: 50%; animation: pulse 2s infinite; }
-        .typewriter-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); font-weight: 500; min-height: 22px; }
+        .typewriter-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); font-weight: 500; min-height: 22px; overflow-wrap: anywhere; }
         .typewriter-text::after { content: '_'; animation: blink 1s infinite; color: #fff; }
 
         /* --- УНИВЕРСАЛЬНЫЙ ПЛЕЕР (ПО УМОЛЧАНИЮ ПО ЦЕНТРУ НА ГЛАВНОЙ) --- */
@@ -95,25 +112,45 @@
             margin-bottom: 30px; padding: 15px 25px; display: flex;
             align-items: center; gap: 20px; border-radius: 20px; width: 100%;
         }
-        .track-cover { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; transition: 0.4s; }
-        .track-info { display: flex; flex-direction: column; flex-grow: 1; text-align: left; }
-        .track-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 3px; }
-        .track-artist { font-size: 13px; color: rgba(255,255,255,0.5); }
-        .player-controls { display: flex; align-items: center; gap: 15px; }
-        .volume-slider { -webkit-appearance: none; width: 80px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; outline: none; }
-        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; transition: 0.2s; }
-        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        .track-cover { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; transition: 0.4s; flex-shrink: 0; }
+        .track-info { display: flex; flex-direction: column; flex-grow: 1; text-align: left; min-width: 0; }
+        .track-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 3px; overflow-wrap: anywhere; }
+        .track-artist { font-size: 13px; color: rgba(255,255,255,0.5); overflow-wrap: anywhere; }
+        .player-controls { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+        .volume-slider {
+            -webkit-appearance: none; appearance: none;
+            width: 84px; height: 5px; background: rgba(255,255,255,0.22);
+            border-radius: 999px; outline: none; cursor: pointer;
+        }
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #fff; cursor: pointer; transition: 0.2s;
+        }
+        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+        .volume-slider::-moz-range-thumb {
+            width: 16px; height: 16px; border-radius: 50%; border: none;
+            background: #fff; cursor: pointer; transition: 0.2s;
+        }
         .play-btn {
             background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;
-            border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center;
-            justify-content: center; transition: 0.3s; font-size: 14px; padding-left: 3px;
+            border-radius: 50%; width: 42px; height: 42px; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: 0.3s; font-size: 14px; padding-left: 3px; flex-shrink: 0;
         }
         .play-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
 
         /* --- ПЛЕЕР В РЕЖИМЕ "ШТОРКА СВЕРХУ" (ВКЛЮЧАЕТСЯ НА PROJECTS) --- */
         .custom-player.fixed-top {
-            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
-            width: auto; min-width: 400px; flex-direction: row; margin: 0; z-index: 1000;
+            position: fixed;
+            top: env(safe-area-inset-top, 0px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            max-width: calc(100% - 24px);
+            min-width: 400px;
+            flex-direction: row;
+            margin: 0;
+            z-index: 1000;
             padding: 12px 25px;
             border-radius: 0 0 24px 24px;
             border-top: none;
@@ -124,33 +161,33 @@
         .custom-player.fixed-top .player-controls { justify-content: flex-end; width: auto; margin-top: 0; }
 
         /* --- ГЛАВНАЯ СТРАНИЦА: КНОПКИ --- */
-        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .links-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
         .link-card {
             padding: 35px 20px; text-align: center; text-decoration: none; color: #fff;
-            display: flex; flex-direction: column; align-items: center; gap: 15px;
-            position: relative; overflow: hidden; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;
+            position: relative; overflow: hidden; cursor: pointer; min-width: 0;
         }
         .link-card:hover { transform: translateY(-8px) scale(1.02); background: rgba(40, 40, 40, 0.5); border-color: rgba(255, 255, 255, 0.4); box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255,255,255,0.15); }
-        .icon { font-size: 38px; filter: grayscale(100%); transition: 0.4s; }
+        .icon { font-size: 38px; filter: grayscale(100%); transition: 0.4s; line-height: 1; }
         .link-card:hover .icon { transform: scale(1.15) rotate(-5deg); }
-        .link-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .link-desc { font-size: 13px; color: rgba(255, 255, 255, 0.4); font-weight: 500; transition: 0.3s ease; }
+        .link-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; overflow-wrap: anywhere; }
+        .link-desc { font-size: 13px; color: rgba(255, 255, 255, 0.4); font-weight: 500; transition: 0.3s ease; overflow-wrap: anywhere; }
         .link-card:hover .link-desc { color: rgba(255, 255, 255, 0.8); }
 
         /* --- СТРАНИЦА ПРОЕКТОВ --- */
-        #projects-page { padding-top: 50px; }
-        .back-btn { display: inline-flex; align-items: center; padding: 12px 24px; text-decoration: none; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px; border-radius: 16px; cursor: pointer;}
+        #projects-page { padding-top: 64px; }
+        .back-btn { display: inline-flex; align-items: center; padding: 12px 24px; text-decoration: none; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px; border-radius: 16px; cursor: pointer; min-height: 44px; }
         .back-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); transform: translateX(-5px); }
         .project-card { padding: 40px; }
-        .header { text-align: center; margin-bottom: 25px; }
-        .preview-img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; transition: 0.3s ease; }
+        .header { text-align: center; margin-bottom: 25px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .preview-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; transition: 0.3s ease; display: block; }
         .preview-img:hover { transform: scale(1.02); }
-        .description { color: rgba(255,255,255,0.85); line-height: 1.6; font-size: 15px; }
+        .description { color: rgba(255,255,255,0.85); line-height: 1.6; font-size: 15px; overflow-wrap: anywhere; }
         .description h3 { color: #fff; margin: 20px 0 10px; font-size: 18px; }
         .feature-list { list-style: none; }
-        .feature-list li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .feature-list li::before { content: '⚡'; position: absolute; left: 0; top: 9px; font-size: 14px; }
-        .download-btn { display: block; text-align: center; padding: 16px; margin-top: 35px; text-decoration: none; color: #fff; font-size: 16px; font-weight: 700; background: rgba(255, 255, 255, 0.05); border-radius: 16px; }
+        .feature-list li { padding: 10px 0 10px 28px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .feature-list li::before { content: '⚡'; position: absolute; left: 0; top: 10px; font-size: 14px; }
+        .download-btn { display: block; text-align: center; padding: 16px; margin-top: 35px; text-decoration: none; color: #fff; font-size: 16px; font-weight: 700; background: rgba(255, 255, 255, 0.05); border-radius: 16px; min-height: 52px; }
         .download-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
 
         /* АНИМАЦИИ */
@@ -164,14 +201,114 @@
         @keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 
-        /* Адаптация под телефоны */
+        /* --- ПЛАНШЕТЫ (601px - 1024px) --- */
+        @media (max-width: 1024px) and (min-width: 601px) {
+            body { align-items: flex-start; padding-top: calc(28px + env(safe-area-inset-top)); }
+            .container { padding: 12px 0 28px; }
+            .profile { padding: 28px 30px; gap: 24px; }
+            .profile img { width: 104px; height: 104px; }
+            h1 { font-size: 30px; }
+            .links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+            .link-card { padding: 26px 14px; gap: 12px; }
+            .project-card { padding: 30px; }
+            #projects-page { padding-top: 76px; }
+        }
+
+        /* --- СМАРТФОНЫ (до 600px) --- */
         @media (max-width: 600px) {
-            .profile { flex-direction: column; text-align: center; padding: 35px 20px; }
-            .name-wrapper { flex-direction: column; gap: 5px; }
-            .custom-player, .custom-player.fixed-top { flex-direction: column; text-align: center; gap: 15px; width: 100%; min-width: unset; padding: 15px;}
-            .track-info, .custom-player.fixed-top .track-info { text-align: center; margin-right: 0;}
-            .player-controls, .custom-player.fixed-top .player-controls { justify-content: center; }
-            .custom-player.fixed-top { border-radius: 0 0 20px 20px; }
+            body {
+                align-items: flex-start;
+                padding-top: calc(12px + env(safe-area-inset-top));
+                padding-bottom: calc(28px + env(safe-area-inset-bottom));
+            }
+            .container { padding: 6px 0 20px; }
+            .glass { border-radius: 22px; }
+            .glass:hover { transform: none; }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 18px;
+                margin-bottom: 14px;
+                gap: 16px;
+            }
+            .profile img { width: 92px; height: 92px; }
+            .profile-info { align-items: center; }
+            .name-wrapper { flex-direction: column; gap: 8px; margin-bottom: 6px; }
+            h1 { font-size: 26px; letter-spacing: 1px; }
+            .typewriter-text { font-size: 13.5px; line-height: 1.4; }
+
+            .custom-player {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+                width: 100%;
+                padding: 14px 16px;
+                margin-bottom: 16px;
+                border-radius: 18px;
+            }
+            .track-cover { width: 52px; height: 52px; }
+            .track-info { text-align: center; width: 100%; }
+            .track-title { font-size: 14.5px; }
+            .track-artist { font-size: 12px; }
+            .player-controls { justify-content: center; width: 100%; gap: 14px; }
+            .volume-slider { flex: 1; max-width: 150px; height: 6px; }
+            .play-btn { width: 44px; height: 44px; font-size: 15px; }
+
+            .custom-player.fixed-top {
+                top: env(safe-area-inset-top, 0px);
+                left: 50%;
+                transform: translateX(-50%);
+                flex-direction: row;
+                text-align: left;
+                width: calc(100% - 16px);
+                max-width: 480px;
+                min-width: 0;
+                padding: 10px 14px;
+                gap: 12px;
+                border-radius: 0 0 20px 20px;
+            }
+            .custom-player.fixed-top .track-cover { width: 40px; height: 40px; border-radius: 8px; }
+            .custom-player.fixed-top .track-info { text-align: left; margin-right: 0; flex: 1; }
+            .custom-player.fixed-top .track-title { font-size: 13.5px; margin-bottom: 1px; }
+            .custom-player.fixed-top .track-artist { font-size: 11px; }
+            .custom-player.fixed-top .player-controls { justify-content: flex-end; width: auto; gap: 10px; }
+            .custom-player.fixed-top .volume-slider { width: 64px; max-width: 64px; flex: none; }
+            .custom-player.fixed-top .play-btn { width: 38px; height: 38px; font-size: 13px; }
+
+            .links-grid { grid-template-columns: 1fr; gap: 12px; }
+            .link-card {
+                flex-direction: row;
+                justify-content: flex-start;
+                text-align: left;
+                padding: 16px 18px;
+                gap: 14px;
+            }
+            .link-card:hover { transform: none; }
+            .icon { font-size: 28px; flex-shrink: 0; }
+            .link-card > span:not(.icon) { display: block; }
+            .link-title { font-size: 15px; letter-spacing: 0.6px; }
+            .link-desc { font-size: 12.5px; margin-top: 2px; }
+
+            #projects-page { padding-top: 72px; }
+            .back-btn { padding: 10px 18px; margin-bottom: 14px; font-size: 14px; }
+            .project-card { padding: 22px 16px; }
+            .header h1 { font-size: 24px; }
+            .preview-img { margin-bottom: 20px; border-radius: 10px; }
+            .preview-img:hover { transform: none; }
+            .description { font-size: 14px; }
+            .description h3 { font-size: 16px; }
+            .feature-list li { padding: 9px 0 9px 24px; font-size: 13.5px; }
+            .download-btn { padding: 14px; margin-top: 24px; font-size: 15px; }
+            .download-btn:hover { transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -203,8 +340,8 @@
                 <span class="track-artist">GONE.Fludd [Guitar by ANTON BENDER]</span>
             </div>
             <div class="player-controls">
-                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15">
-                <button class="play-btn" id="play-btn">▶</button>
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.15" aria-label="Громкость">
+                <button class="play-btn" id="play-btn" aria-label="Воспроизвести или поставить на паузу">▶</button>
             </div>
             <audio id="bg-audio" loop>
                 <source src="track.mp3" type="audio/mpeg">
@@ -213,20 +350,26 @@
 
         <!-- 3. КНОПКИ -->
         <div id="home-links" class="links-grid fade-in" style="animation-delay: 0.2s;">
-            <a href="https://t.me/fn3475" target="_blank" class="glass link-card">
+            <a href="https://t.me/fn3475" target="_blank" rel="noopener noreferrer" class="glass link-card">
                 <span class="icon">💬</span>
-                <span class="link-title">телеграм</span>
-                <span class="link-desc">связь</span>
+                <span>
+                    <span class="link-title">телеграм</span>
+                    <span class="link-desc">связь</span>
+                </span>
             </a>
             <a href="javascript:void(0);" onclick="switchPage('projects')" class="glass link-card">
                 <span class="icon">⚙️</span>
-                <span class="link-title">Projects</span>
-                <span class="link-desc">C++ / Lua GUI & Overlay</span>
+                <span>
+                    <span class="link-title">Projects</span>
+                    <span class="link-desc">C++ / Lua GUI & Overlay</span>
+                </span>
             </a>
             <a href="javascript:void(0);" onclick="copyDiscord(event, this)" class="glass link-card">
                 <span class="icon">👾</span>
-                <span class="link-title">Discord</span>
-                <span class="link-desc">@nyybae1</span>
+                <span>
+                    <span class="link-title">Discord</span>
+                    <span class="link-desc">@nyybae1</span>
+                </span>
             </a>
         </div>
 
@@ -256,6 +399,10 @@
     </div>
 
     <script>
+        function isMobileViewport() {
+            return window.matchMedia('(max-width: 600px)').matches;
+        }
+
         // --- Логика переключения страниц и перемещения плеера ---
         function switchPage(page) {
             const homeProfile = document.getElementById('home-profile');
@@ -272,9 +419,10 @@
 
                 restartAnimation(projectsPage, 'slideUpFade');
                 restartAnimation(playerWidget, 'slideDown');
+                window.scrollTo({ top: 0, behavior: 'instant' });
             } else {
                 homeProfile.style.display = 'flex';
-                homeLinks.style.display = 'grid';
+                homeLinks.style.display = isMobileViewport() ? 'grid' : 'grid';
                 projectsPage.style.display = 'none';
 
                 playerWidget.classList.remove('fixed-top');
@@ -282,6 +430,7 @@
                 restartAnimation(homeProfile, 'slideUpFade');
                 restartAnimation(playerWidget, 'slideUpFade');
                 restartAnimation(homeLinks, 'slideUpFade');
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
